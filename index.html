@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Infinite Ambient</title>
-<meta name="description" content="Endless ambient scenes with instrumental soundtracks, built to run all day as a live wallpaper.">
+<meta name="description" content="Endless ambient scenes with music and soundscapes, built to run all day as a live wallpaper.">
 <style>
 :root {
   --bg: #06080e;
@@ -46,7 +46,7 @@ footer { margin-top: 44px; color: var(--soft); font-size: 13px; }
 <body>
 <main>
   <h1>Infinite Ambient</h1>
-  <p class="lede">Endless scenes that you drift through. Each has its own instrumental soundtrack, most of them adapted from a classical recording. The music loops in the browser and the scenes can stay on all day as a live wallpaper.</p>
+  <p class="lede">Endless scenes that you drift through. Each has its own soundtrack, most of them adapted from a classical recording. The music loops in the browser and the scenes can stay on all day as a live wallpaper.</p>
 
   <div class="grid">
     <a class="card" href="aurora/index.html">
@@ -90,6 +90,15 @@ footer { margin-top: 44px; color: var(--soft); font-size: 13px; }
         <p class="from">Adapted from Noniv/abyssal-garden (MIT) &middot; needs WebGPU: Chrome or Edge</p>
       </div>
     </a>
+    <a class="card" href="sakura/index.html">
+      <img src="thumbs/sakura.jpg" width="640" height="360" alt="Cherry petals over a river under a rose-colored sun">
+      <div class="body">
+        <h2>Sakura Drift</h2>
+        <p>Follow the petals down a watercolor river, or fly anywhere on the map.</p>
+        <p class="music">Nujabes feat. Shing02 · <i>Luv(sic) Grand Finale</i> (Part 6).</p>
+        <p class="from">Music streamed from SoundCloud &middot; WebGL 2</p>
+      </div>
+    </a>
     <a class="card" href="https://sulllll.github.io/Nightscape/">
       <svg viewBox="0 0 640 360" role="img" aria-label="Drawing of a full moon over a sea of clouds at night">
         <defs>
@@ -120,9 +129,10 @@ footer { margin-top: 44px; color: var(--soft); font-size: 13px; }
 
   <h3>Using a scene</h3>
   <div class="notes">
-    <div><b>Sound</b> starts when you click or press a key. Browsers do not play sound before that.</div>
+    <div>If <b>sound</b> doesn’t start automatically, click the scene or press a key.</div>
     <div><kbd>G</kbd> settings &middot; <kbd>F</kbd> or a double-click for full screen &middot; <kbd>S</kbd> sound on and off &middot; <kbd>Esc</kbd> closes the settings</div>
-    <div>The settings panel has separate levels for music and ambient effects, plus display controls. Each scene remembers its own settings. Sound pauses when you leave the scene.</div>
+    <div>The settings panel controls sound and display quality. Each scene remembers its own settings. Sound pauses when you leave the scene.</div>
+    <div>In <b>Sakura Drift</b>, <kbd>Enter</kbd> starts free flight. Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and drag to look. <kbd>M</kbd> opens the map, <kbd>B</kbd> shows the artwork and <kbd>Y</kbd> toggles music in any view.</div>
     <div>In <b>Abyssal Garden</b>, <kbd>Enter</kbd> lets you swim freely: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and the mouse. <kbd>Esc</kbd> goes back to the drift.</div>
   </div>
 

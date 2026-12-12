@@ -1,6 +1,6 @@
 # Infinite Ambient
 
-Endless scenes that you drift through, each with its own instrumental soundtrack. The scenes run in a web browser with nothing to install. They are built to stay on all day as a live wallpaper.
+Endless scenes that you drift through, each with its own soundtrack. The scenes run in a web browser with nothing to install. They are built to stay on all day as a live wallpaper.
 
 Live gallery: <https://sulllll.github.io/infinite-ambient/>
 
@@ -13,8 +13,11 @@ Live gallery: <https://sulllll.github.io/infinite-ambient/>
 | <img src="thumbs/dunes.jpg" width="240" alt="Sand dunes under a low sun"><br>[Dune Sea](https://sulllll.github.io/infinite-ambient/dunes/) | A low flight over endless sand dunes at the golden hour. The sun rises a little and sinks again over about 32 minutes, so the light moves between gold and dusk. | Sparse, warm tones after Satie’s *Gymnopédie No. 1*. |
 | <img src="thumbs/nebula.jpg" width="240" alt="Clouds of gas between stars"><br>[Nebula Drift](https://sulllll.github.io/infinite-ambient/nebula/) | A slow flight through glowing clouds of gas between the stars. Near stars drift past, and far stars stay on the sky. | Slowly overlapping tones after Pachelbel’s *Canon in D*. |
 | <img src="thumbs/garden.jpg" width="240" alt="A stone whale tail between kelp, with a school of fish"><br>[Abyssal Garden](https://sulllll.github.io/infinite-ambient/garden/) | A six-minute loop through an underwater world: up a canyon past a stone whale tail, through a kelp basin and a sponge canyon, round a purple grotto, over a stone arch and under a sunken ship. Manta rays and fish swim past. Press <kbd>Enter</kbd> to swim freely. | A live soundscape: a deep drone, soft chimes, bubbles and distant whale calls. |
+| <img src="thumbs/sakura.jpg" width="240" alt="Cherry petals drifting over a river toward a pink sun"><br>[Sakura Drift](https://sulllll.github.io/infinite-ambient/sakura/) | Follow a winding river under a watercolor sky. Cherry blossoms fall from the trees, turn in the wind and settle on the water. Press <kbd>Enter</kbd> to fly freely or choose a spot on the map. | Nujabes feat. Shing02, *Luv(sic) Grand Finale* (Part 6), streamed from SoundCloud. |
 
 Abyssal Garden is adapted from [Noniv/abyssal-garden](https://github.com/Noniv/abyssal-garden) by Maksymilian Dendura, under the MIT License ([garden/LICENSE](garden/LICENSE)). The world, its look and its soundscape come from the original; a few hand-placed kelp columns are moved out of the drift's path. This repository adds the endless drift, the shared settings panel and keys, the frame rate cap and the rules for running all day. It is drawn with WebGPU, so it needs a current Chrome or Edge. The other scenes need only WebGL 2.
+
+Sakura Drift draws its colors and layered textures from the artwork for Nujabes’ *Luv(sic) Grand Finale*. A Blender heightfield shapes the riverbanks. The scene uses WebGL 2 with [Three.js](https://threejs.org/) r187 ([MIT licence](sakura/vendor/LICENSE)). Open it from the gallery over HTTP or HTTPS to load the 3D terrain.
 
 [Nightscape](https://github.com/sulllll/Nightscape) is the first scene of this kind: a flight above a sea of clouds at night, with a felt piano and a soft choir. It lives in its own repository, a fork of WeebLabs/Nightscape with added music. This repository holds only new code. It contains no code or assets from WeebLabs/Nightscape.
 
@@ -22,9 +25,10 @@ Abyssal Garden is adapted from [Noniv/abyssal-garden](https://github.com/Noniv/a
 
 Open the live gallery or open `index.html` in a local checkout. Serve the checkout over HTTP to preview the same sample-accurate audio loop as the live site.
 
-- Sound starts when you click or press a key. Browsers do not play sound before that.
+- If your browser blocks automatic sound, click the scene or press a key.
 - <kbd>G</kbd> opens the settings. <kbd>F</kbd> or a double-click toggles full screen. <kbd>S</kbd> turns the sound on and off. <kbd>Esc</kbd> closes the settings.
 - The settings set the volume, music, ambient effects, continuous wind or water where present, frame rate (15, 30 or 60 fps) and resolution (automatic, or fixed between 40% and 100%). Each scene keeps its own settings in the browser.
+- In Sakura Drift, <kbd>Enter</kbd> switches between automatic drift and free flight. Drag to look, use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move and <kbd>Q</kbd> / <kbd>E</kbd> to descend or climb. In free flight, <kbd>S</kbd> moves backward. <kbd>Y</kbd> toggles sound in any view. Open the [map](https://sulllll.github.io/infinite-ambient/sakura/#map) with <kbd>M</kbd> and click a spot to fly there. <kbd>B</kbd> switches to the [artwork](https://sulllll.github.io/infinite-ambient/sakura/#art). On touchscreens, steer on the left and look around on the right.
 - In Abyssal Garden, <kbd>Enter</kbd> or the settings button starts free swimming: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to swim, the mouse to look, <kbd>Q</kbd> and <kbd>E</kbd> down and up, <kbd>Shift</kbd> faster, <kbd>1</kbd> to <kbd>6</kbd> for viewpoints and <kbd>M</kbd> for sound. <kbd>Esc</kbd> goes back to the drift where it left off. Its settings also choose the detail level (Low, Medium or High), and <kbd>H</kbd> shows a line of statistics.
 
 URL options:
@@ -55,10 +59,10 @@ Wallpaper apps differ in whether they let a page start sound without a click.
 
 - The frame rate is capped at 30 fps by default. At 15 fps the graphics card does half the work.
 - Drawing stops while the page is hidden. Music and effects pause when the page is hidden or loses focus, then resume together when you return. Wallpaper mode also plays while the visible page is out of focus.
-- The automatic resolution keeps the graphics work near a fixed budget: 6 ms per frame, or 8 ms for Dune Sea and Abyssal Garden. Abyssal Garden lowers the resolution first and then how far away plants and rocks are drawn. It reads the browser's GPU timer (`EXT_disjoint_timer_query_webgl2`). Without that timer, it lowers the resolution when frames come late and never raises it above the scene's default.
+- Sakura Drift adapts its resolution to the measured frame rate. The other scenes keep graphics work near a fixed budget: 6 ms per frame, or 8 ms for Dune Sea and Abyssal Garden. Abyssal Garden lowers the resolution first and then how far away plants and rocks are drawn. It reads the browser's GPU timer (`EXT_disjoint_timer_query_webgl2`). Without that timer, it lowers the resolution when frames come late and never raises it above the scene's default.
 - Travel wraps at the scene's world period, and every slow motion is a closed loop. The numbers sent to the GPU stay small, so the picture never degrades. In Abyssal Garden the drift is a closed loop, and the clock of the swaying plants and swimming fish starts again every four hours behind a two-second fade.
 - A lost graphics context is rebuilt. If the browser does not give it back within 15 seconds, the page reloads. Abyssal Garden reloads after a lost WebGPU device: at the same detail level after a long run, or one level lower if it happens while loading.
-- Each scene downloads and decodes its soundtrack and effects once. The browser loops both in memory on the same audio clock.
+- Scenes with local soundtracks decode the music and effects once and loop them on the same audio clock. Sakura Drift needs an internet connection for its SoundCloud stream.
 
 Graphics work per frame, measured with the GPU timer on Intel Arc 140V integrated graphics (Chrome on Windows):
 
@@ -78,6 +82,8 @@ Abyssal Garden has not been measured on this hardware. Its author reports about 
 We extracted an audio excerpt from each video below. SheetSage2 transcribed each melody, and [YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) generated a new instrumental arrangement. The published FLAC files contain the new arrangements with a crossfade at the loop seam. The tracks are level-matched near −18.7 LUFS before the volume controls.
 
 Synthesized effects enter in quieter passages of each score. Listen for ice rings in Aurora Drift, pressure swells in Abyss, sand brushing in Dune Sea, and distant glints in Nebula Drift.
+
+Sakura Drift plays [Nujabes feat. Shing02, *Luv(sic) Grand Finale / Part6*](https://soundcloud.com/hydeout-productions/luv-sic-grand-finale-part6) through the SoundCloud player published by Hydeout Productions. The music stays on SoundCloud. Use the music slider to set its volume.
 
 Abyssal Garden keeps the original's soundscape, synthesized live in the browser with no recording. The music slider sets the drone and chimes, the ambient effects slider the bubbles and whale calls, and the water slider the rumble and wash.
 
@@ -127,13 +133,14 @@ shared/style.css     styles for the settings panel and the hint
 audio/               the soundtrack and effects loops served by GitHub Pages
 <scene>/index.html   one page for each scene
 <scene>/scene.js     the scene: its settings, its score and its fragment shader
+sakura/              3D flight, settings, stream controls, terrain, artwork and Three.js
 thumbs/              pictures for the gallery
 tools/               offline music render and loudness meter
 ```
 
 ## Adding a scene
 
-Copy a scene folder and change its `scene.js`. A scene calls `InfiniteScene({ ... })` with these settings:
+For a single-shader scene, copy a folder such as `aurora/` and change its `scene.js`. A scene calls `InfiniteScene({ ... })` with these settings:
 
 - `id`, `title`, `subtitle`: the names. `id` also keys the saved settings.
 - `speed`: the travel in units per second. `period`: the world period, a size at which every noise scale in the scene repeats.
@@ -148,4 +155,4 @@ The GLSL sits inside a JavaScript template literal, so it must not contain a bac
 
 No licence has been chosen yet.
 
-Made with WebGL 2 and the Web Audio API. Audio files come from the same site.
+Made with WebGL 2, WebGPU and the Web Audio API. Sakura Drift streams music from SoundCloud.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Fly over a watercolor river through cherry blossoms to Luv(sic) Grand Finale by Nujabes feat. Shing02.">
+<title>Sakura Drift · Infinite Ambient</title>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="idle">
+<main id="scene" aria-label="Sakura Drift. Move with WASD, drag to look, Q and E for altitude. H for controls." tabindex="0"></main>
+<div id="back"></div><div id="help" role="status"></div>
+<div id="sound">
+<button type="button" id="music" title="Nujabes feat. Shing02 · Luv(sic) Grand Finale / Part6 · Y" aria-pressed="false" data-state="idle"><b>BGM</b><span id="songState" aria-live="polite">Play</span></button>
+<a id="credit" href="https://soundcloud.com/hydeout-productions/luv-sic-grand-finale-part6" hidden title="Hydeout Productions · Luv(sic) Grand Finale / Part6" aria-label="Luv(sic) Grand Finale / Part6 · Hydeout Productions · SoundCloud">Luv(sic) Pt.6 · SoundCloud</a>
+</div>
+<nav id="nav" aria-label="Camera and movement"><button id="travel" type="button">Stop drift</button><button id="overlook" type="button">Map</button><button id="artview" type="button">Artwork</button><button id="keys" type="button">Controls</button></nav>
+<div id="lift" hidden><button class="height-key" id="higher" type="button" aria-label="Ascend">Up</button><button class="height-key" id="lower" type="button" aria-label="Descend">Down</button></div>
+<div id="intro" role="status"></div><div id="marker" hidden></div><div id="stick" hidden><i></i></div>
+<button id="ia-btn" type="button" aria-label="Settings" aria-controls="ia-panel" aria-expanded="false" title="Settings (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<section id="ia-panel" role="dialog" aria-label="Sakura Drift settings">
+  <div class="ia-title">Sakura Drift</div>
+  <div class="ia-sub">Nujabes feat. Shing02 · Luv(sic) Grand Finale</div>
+  <label class="ia-check"><input type="checkbox" id="ia-sound"> Sound</label>
+  <div class="ia-row"><label for="ia-volume">Music <output id="ia-volume-v"></output></label>
+    <input type="range" id="ia-volume" min="0" max="100" step="1"></div>
+  <div class="ia-sec">Display</div>
+  <div class="ia-row"><label for="ia-fps">Frame rate</label>
+    <select id="ia-fps"><option value="15">15 fps (lowest power)</option><option value="30">30 fps</option><option value="60">60 fps</option></select></div>
+  <div class="ia-row"><label for="ia-quality">Resolution</label>
+    <select id="ia-quality"><option value="0">Automatic</option><option value="40">40%</option><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="85">85%</option><option value="100">100%</option></select></div>
+  <div class="ia-stats"><span>Drawing at</span><b id="ia-res">–</b><span>Frame rate</span><b id="ia-rate">–</b></div>
+  <div class="ia-btns"><button type="button" id="ia-full">Full screen</button><a href="../index.html">All scenes</a></div>
+  <div class="ia-note">Enter switches between drift and free flight. M opens the map. Y toggles music in any view.</div>
+</section>
+<div id="ia-err" role="alert"></div>
+<script src="settings.js"></script>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
